@@ -722,7 +722,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
     if (!yl.ok(el, 'genre_stats')) return; el.replaceChildren();
     const rows = dash.data('genre_stats').data.slice().sort((a, b) => b.films - a.films || b.avg_score - a.avg_score);
     yl.hbar(el, rows.map((g) => ({ label: g.genre, value: g.films, note: String(g.films), sub: `${g.films} films · ${yl.f2(g.avg_score)} average · ${d3.format('.0%')(g.share)} of all films` })),
-      { max: d3.max(rows, (g) => g.films), color: () => dash.colors[1] });
+      { max: d3.max(rows, (g) => g.films), color: () => dash.colors[1], href: (d) => `films.html?genre=${encodeURIComponent(d.label)}` });
   });
 
   dash.draw('divisive', (el) => {
@@ -751,8 +751,9 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
 <script>
   // Sortable tables and the search box.
   window.ylSort = { critictable: { key: 'avg_given', dir: -1 }, dirtable: { key: 'films', dir: -1 }, actortable: { key: 'films', dir: -1 }, dptable: { key: 'films', dir: -1 }, composertable: { key: 'films', dir: -1 }, genretable: { key: 'films', dir: -1 }, filmtable: { key: 'score', dir: -1 } };
-  const ylQS = new URLSearchParams(location.search); window.ylQuery = { text: (ylQS.get('q') || '').trim().toLowerCase(), round: ylQS.get('round') || '', genre: ylQS.get('genre') || '', year: ylQS.get('year') || '', director: ylQS.get('director') || '', picker: ylQS.get('picker') || '' };
-  const numeric = new Set(['ratings', 'avg_given', 'vs_room', 'fives', 'films', 'avg_score', 'year', 'round', 'score', 'share']);
+  const ylQS = new URLSearchParams(location.search); window.ylQuery = { text: (ylQS.get('q') || '').trim().toLowerCase(), round: ylQS.get('round') || '', genre: ylQS.get('genre') || '', year: ylQS.get('year') || '', director: ylQS.get('director') || '', picker: ylQS.get('picker') || '', critic: ylQS.get('critic') || '', actor: ylQS.get('actor') || '', cinematographer: ylQS.get('cinematographer') || '', composer: ylQS.get('composer') || '' };
+  if (ylQuery.critic && !ylQS.get('sort')) ylSort.filmtable = { key: 'mine', dir: -1 };
+  const numeric = new Set(['ratings', 'avg_given', 'vs_room', 'fives', 'films', 'avg_score', 'year', 'round', 'score', 'share', 'mine']);
 
   document.querySelectorAll('table').forEach((table) => {
     const body = table.querySelector('tbody[data-draw]');
@@ -781,9 +782,15 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
       cols.forEach(([k, fmt, cls, href]) => {
         const td = document.createElement('td'); if (cls) td.className = cls;
         const text = fmt ? fmt(r[k]) : r[k];
-        if (href) { const a = document.createElement('a'); a.href = href(r); if (!/^film\//.test(a.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener'; } a.className = 'yl-link'; a.textContent = text; td.appendChild(a); }
+        if (href) { const a = document.createElement('a'); a.href = href(r); if (!/^films?[\/.]/.test(a.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener'; } a.className = 'yl-link'; a.textContent = text; td.appendChild(a); }
         else if (k === 'titles' && Array.isArray(r.fids)) {
           r.fids.forEach((id, i) => { if (i) td.append(', '); const a = document.createElement('a'); a.href = ylFilmUrl(id); a.className = 'yl-link'; a.textContent = (dash.data('films').data.find((f) => f.film_id === id) || { film: id }).film; td.append(a); });
+        }
+        else if (k === 'top_genres' && r.rater && text && text !== '—') {
+          String(text).split(', ').forEach((part, i) => { const m = part.match(/^(.*) \(([\d.]+)\)$/); if (i) td.append(', ');
+            if (!m) { td.append(part); return; } const a = document.createElement('a'); a.className = 'yl-link';
+            a.href = `films.html?critic=${encodeURIComponent(r.rater)}&genre=${encodeURIComponent(m[1])}`; a.textContent = m[1];
+            a.setAttribute('aria-label', `${m[1]} films rated by ${r.rater}`); td.append(a, ` (${m[2]})`); });
         }
         else td.textContent = text;
         tr.appendChild(td);
@@ -795,27 +802,27 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
 
   dash.draw('critictable', (tb) => {
     const d = dash.data('critics'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
-    fill(tb, sorted(d.data, 'critictable'), [['rater', null, 'film'], ['ratings', null, 'num'], ['avg_given', yl.f2, 'num'], ['vs_room', signed, 'num'], ['fives', null, 'num'], ['top_genres']], 'rater');
+    fill(tb, sorted(d.data, 'critictable'), [['rater', null, 'film', (r) => `films.html?critic=${encodeURIComponent(r.rater)}`], ['ratings', null, 'num'], ['avg_given', yl.f2, 'num'], ['vs_room', signed, 'num'], ['fives', null, 'num'], ['top_genres']], 'rater');
   });
   dash.draw('genretable', (tb) => {
     const d = dash.data('genre_stats'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
-    fill(tb, sorted(d.data, 'genretable'), [['genre', null, 'film'], ['films', null, 'num'], ['share', d3.format('.0%'), 'num'], ['avg_score', yl.f2, 'num'], ['top_picker']], 'genre');
+    fill(tb, sorted(d.data, 'genretable'), [['genre', null, 'film', (r) => `films.html?genre=${encodeURIComponent(r.genre)}`], ['films', null, 'num'], ['share', d3.format('.0%'), 'num'], ['avg_score', yl.f2, 'num'], ['top_picker']], 'genre');
   });
   dash.draw('composertable', (tb) => {
     const d = dash.data('composers_repeat'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
-    fill(tb, sorted(d.data, 'composertable'), [['composer', null, 'film'], ['films', null, 'num'], ['avg_score', yl.f2, 'num'], ['titles']], 'composer');
+    fill(tb, sorted(d.data, 'composertable'), [['composer', null, 'film', (r) => `films.html?composer=${encodeURIComponent(r.composer)}`], ['films', null, 'num'], ['avg_score', yl.f2, 'num'], ['titles']], 'composer');
   });
   dash.draw('dirtable', (tb) => {
     const d = dash.data('directors'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
-    fill(tb, sorted(d.data, 'dirtable'), [['director', null, 'film'], ['films', null, 'num'], ['avg_score', yl.f2, 'num'], ['titles']], 'director');
+    fill(tb, sorted(d.data, 'dirtable'), [['director', null, 'film', (r) => `films.html?director=${encodeURIComponent(r.director)}`], ['films', null, 'num'], ['avg_score', yl.f2, 'num'], ['titles']], 'director');
   });
   dash.draw('dptable', (tb) => {
     const d = dash.data('cinematographers_repeat'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
-    fill(tb, sorted(d.data, 'dptable'), [['cinematographer', null, 'film'], ['films', null, 'num'], ['avg_score', yl.f2, 'num'], ['titles']], 'cinematographer');
+    fill(tb, sorted(d.data, 'dptable'), [['cinematographer', null, 'film', (r) => `films.html?cinematographer=${encodeURIComponent(r.cinematographer)}`], ['films', null, 'num'], ['avg_score', yl.f2, 'num'], ['titles']], 'cinematographer');
   });
   dash.draw('actortable', (tb) => {
     const d = dash.data('actors'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
-    fill(tb, sorted(d.data, 'actortable'), [['actor', null, 'film'], ['films', null, 'num'], ['avg_score', yl.f2, 'num'], ['titles']], 'actor');
+    fill(tb, sorted(d.data, 'actortable'), [['actor', null, 'film', (r) => `films.html?actor=${encodeURIComponent(r.actor)}`], ['films', null, 'num'], ['avg_score', yl.f2, 'num'], ['titles']], 'actor');
   });
   dash.draw('roundpick', (sel) => {
     const d = dash.data('by_round');
@@ -825,25 +832,41 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
   });
   window.ylGenreHead = (n) => {
     const Q = ylQuery, g = Q.genre, t = document.getElementById('yl-films-title'), gt = document.getElementById('yl-genre-take'), at = document.getElementById('yl-all-take');
-    const parts = [Q.director && `Directed by ${Q.director}`, Q.picker && `Picked by ${Q.picker}`, Q.year && `Films from ${Q.year}`, g && (Q.director || Q.picker || Q.year ? `${g}` : g), Q.round && `Round ${Q.round}`].filter(Boolean);
-    const filtered = !!(g || Q.year || Q.director || Q.picker || (Q.round && ylQS.get('round')));
+    const parts = [Q.critic && `Rated by ${Q.critic}`, Q.actor && `Starring ${Q.actor}`, Q.cinematographer && `Shot by ${Q.cinematographer}`, Q.composer && `Music by ${Q.composer}`, Q.director && `Directed by ${Q.director}`, Q.picker && `Picked by ${Q.picker}`, Q.year && `Films from ${Q.year}`, g && (Q.director || Q.picker || Q.year || Q.critic || Q.actor || Q.cinematographer || Q.composer ? `${g}` : g), Q.round && `Round ${Q.round}`].filter(Boolean);
+    const filtered = !!(g || Q.year || Q.director || Q.picker || Q.critic || Q.actor || Q.cinematographer || Q.composer || (Q.round && ylQS.get('round')));
     const head = filtered ? parts.join(' · ') : 'All films';
     t.textContent = head; gt.hidden = !filtered; at.hidden = filtered;
     if (filtered) {
       const what = `${n} ${n === 1 ? 'film' : 'films'}`;
-      const lead = Q.director ? `${what} directed by ${Q.director}` : Q.picker ? `${what} picked by ${Q.picker}` : Q.year ? `${what} from ${Q.year}` : g ? `${what} tagged ${g} on TMDB` : `${what} from Round ${Q.round}`;
-      gt.replaceChildren(`${lead}, ranked by the club’s score. `);
+      const lead = Q.critic ? `${what}${g ? ` tagged ${g}` : ''} rated by ${Q.critic}, ranked by ${Q.critic}’s score` : Q.actor ? `${what} with ${Q.actor} in the top cast` : Q.cinematographer ? `${what} shot by ${Q.cinematographer}` : Q.composer ? `${what} scored by ${Q.composer}` : Q.director ? `${what} directed by ${Q.director}` : Q.picker ? `${what} picked by ${Q.picker}` : Q.year ? `${what} from ${Q.year}` : g ? `${what} tagged ${g} on TMDB` : `${what} from Round ${Q.round}`;
+      gt.replaceChildren(Q.critic ? `${lead}. ` : `${lead}, ranked by the club’s score. `);
       const a = document.createElement('a'); a.href = 'films.html'; a.className = 'yl-link'; a.textContent = 'See all films';
       a.onclick = (e) => { e.preventDefault(); ylSetGenre(''); }; gt.append(a);
     }
     document.title = (filtered ? (g && parts.length === 1 ? `${g} films` : head) : 'All films') + ' · 2 Yutes, 2 Lagoon';
-    const qs = new URLSearchParams(); ['director', 'picker', 'year', 'genre'].forEach((k) => { if (Q[k]) qs.set(k, Q[k]); }); if (Q.round && ylQS.get('round')) qs.set('round', Q.round);
+    const qs = new URLSearchParams(); ['critic', 'actor', 'cinematographer', 'composer', 'director', 'picker', 'year', 'genre'].forEach((k) => { if (Q[k]) qs.set(k, Q[k]); }); if (Q.round && ylQS.get('round')) qs.set('round', Q.round);
     ylMeta({ title: document.title,
-      desc: filtered ? `${n} ${n === 1 ? 'film' : 'films'} ${Q.director ? `directed by ${Q.director}` : Q.picker ? `picked by ${Q.picker}` : Q.year ? `from ${Q.year}` : g ? g.toLowerCase() : `from Round ${Q.round}`} watched by the 2 Yutes, 2 Lagoon film club, ranked by the club’s score.` : ylMetaDefault.desc,
+      desc: filtered ? `${n} ${n === 1 ? 'film' : 'films'} ${Q.critic ? `rated by ${Q.critic}` : Q.actor ? `starring ${Q.actor}` : Q.cinematographer ? `shot by ${Q.cinematographer}` : Q.composer ? `scored by ${Q.composer}` : Q.director ? `directed by ${Q.director}` : Q.picker ? `picked by ${Q.picker}` : Q.year ? `from ${Q.year}` : g ? g.toLowerCase() : `from Round ${Q.round}`} watched by the 2 Yutes, 2 Lagoon film club, ranked by the club’s score.` : ylMetaDefault.desc,
       url: filtered ? `https://www.2yutes2lagoon.com/films.html?${qs}` : ylMetaDefault.url });
   };
+  // When All Films is filtered to one critic, add a column with that person's own score.
+  window.ylYourCol = () => {
+    const head = document.querySelector('table.yl-films thead tr'); if (!head) return;
+    let th = head.querySelector('th[data-field=mine]');
+    if (!ylQuery.critic) { if (th) { th.remove(); head.querySelectorAll('th[data-field=score] button').forEach((b) => { b.textContent = 'Score'; }); } if (ylSort.filmtable.key === 'mine') ylSort.filmtable = { key: 'score', dir: -1 }; return; }
+    if (!th) {
+      th = document.createElement('th'); th.dataset.field = 'mine'; th.className = 'num';
+      const b = document.createElement('button'); b.type = 'button'; th.append(b);
+      b.addEventListener('click', () => { const s = ylSort.filmtable; ylSort.filmtable = { key: 'mine', dir: s.key === 'mine' ? -s.dir : -1 };
+        head.querySelectorAll('th').forEach((h) => h.setAttribute('aria-sort', h.dataset.field === 'mine' ? (ylSort.filmtable.dir > 0 ? 'ascending' : 'descending') : 'none')); dash.draw('filmtable'); });
+      head.insertBefore(th, head.querySelector('th[data-field=score]'));
+      head.querySelectorAll('th[data-field=score] button').forEach((b) => { b.textContent = 'Club score'; });
+    }
+    th.querySelector('button').textContent = `${ylQuery.critic}’s score`;
+    head.querySelectorAll('th').forEach((h) => h.setAttribute('aria-sort', h.dataset.field === ylSort.filmtable.key ? (ylSort.filmtable.dir > 0 ? 'ascending' : 'descending') : 'none'));
+  };
   window.ylSetGenre = (g) => {
-    ylQuery.genre = g; ylQuery.year = ylQuery.director = ylQuery.picker = ''; ylQS.delete('round');
+    ylQuery.genre = g; ylQuery.year = ylQuery.director = ylQuery.picker = ylQuery.critic = ylQuery.actor = ylQuery.cinematographer = ylQuery.composer = ''; ylYourCol(); ylQS.delete('round');
     if (!g) { ylQuery.round = ''; document.querySelectorAll('[data-draw=roundpick]').forEach((x) => { x.value = ''; }); }
     document.querySelectorAll('.yl-genrepick').forEach((s) => { s.value = g; });
     history.replaceState(null, '', g ? `films.html?genre=${encodeURIComponent(g)}` : 'films.html');
@@ -855,12 +878,16 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
     const q = ylQuery.text;
     const g = dash.data('genres'); const inGenre = ylQuery.genre && g.status === 'ok' ? new Set(g.data.filter((r) => r.genre === ylQuery.genre).map((r) => r.film_id)) : null;
     const Q = ylQuery;
-    const rows = d.data.filter((f) => (!inGenre || inGenre.has(f.film_id)) && (!Q.round || String(f.round) === Q.round) &&
+    const idsOf = (src, key, val) => { const x = dash.data(src); return val && x.status === 'ok' ? new Set(x.data.filter((r) => r[key] === val).map((r) => r.film_id)) : null; };
+    const inCast = idsOf('cast', 'actor', Q.actor), inDP = idsOf('cinematographers', 'cinematographer', Q.cinematographer), inMusic = idsOf('composers', 'composer', Q.composer);
+    const mine = Q.critic ? new Map(dash.data('ratings').data.filter((r) => r.rater === Q.critic).map((r) => [r.film_id, +r.score])) : null;
+    ylYourCol();
+    const rows = d.data.filter((f) => (!inGenre || inGenre.has(f.film_id)) && (!mine || mine.has(f.film_id)) && (!inCast || inCast.has(f.film_id)) && (!inDP || inDP.has(f.film_id)) && (!inMusic || inMusic.has(f.film_id)) && (!Q.round || String(f.round) === Q.round) &&
       (!Q.year || String(f.year) === Q.year) && (!Q.director || f.director === Q.director) && (!Q.picker || f.picker === Q.picker) &&
-      (!q || `${f.film} ${f.director} ${f.picker}`.toLowerCase().includes(q)));
+      (!q || `${f.film} ${f.director} ${f.picker}`.toLowerCase().includes(q))).map((f) => (mine ? { ...f, mine: mine.get(f.film_id) } : f));
     ylGenreHead(rows.length);
     const tmdb = (f) => (f.tmdb_id ? `https://www.themoviedb.org/movie/${encodeURIComponent(f.tmdb_id)}` : `https://www.themoviedb.org/search/movie?query=${encodeURIComponent(f.film)}`);
-    fill(tb, sorted(rows, 'filmtable'), [['film', null, 'film', (f) => `film/${ylSlugs[f.film_id]}/`], ['year', null, 'num'], ['director', null, 'yl-hide-narrow'], ['picker'], ['round', null, 'num yl-hide-narrow'], ['date', (v) => d3.utcFormat('%b %-d, %Y')(new Date(v)), 'yl-hide-narrow'], ['score', yl.f2, 'num']], 'film_id');
+    fill(tb, sorted(rows, 'filmtable'), [['film', null, 'film', (f) => `film/${ylSlugs[f.film_id]}/`], ['year', null, 'num'], ['director', null, 'yl-hide-narrow'], ['picker'], ['round', null, 'num yl-hide-narrow'], ['date', (v) => d3.utcFormat('%b %-d, %Y')(new Date(v)), 'yl-hide-narrow'], ...(mine ? [['mine', yl.f2, 'num']] : []), ['score', yl.f2, 'num']], 'film_id');
   });
 </script>
 
