@@ -498,7 +498,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
       }
       document.title = `${f.film} (${f.year}) · 2 Yutes, 2 Lagoon`;
       ylMeta({ title: document.title,
-        desc: `${f.film} (${f.year}), directed by ${f.director}. Picked by ${f.picker} in Round ${f.round}; ${rated ? `the 2 Yutes, 2 Lagoon film club scored it ${yl.f2(+f.score)} out of 5` : 'the 2 Yutes, 2 Lagoon film club is watching it now'}. Trailer, reviews and links.`,
+        desc: ((club) => [`${club} Trailer, reviews and links.`, club].find((d) => d.length <= 160) || club)(`${f.film} (${f.year}), directed by ${f.director}. Picked by ${f.picker} in Round ${f.round}; ${rated ? `the 2 Yutes, 2 Lagoon film club scored it ${yl.f2(+f.score)} out of 5` : 'the 2 Yutes, 2 Lagoon film club is watching it now'}.`),
         url: `https://www.2yutes2lagoon.com/film/${ylSlugs[f.film_id]}/`,
         image: (ylLinks[f.film_id] || {}).image ? `https://www.2yutes2lagoon.com/${ylLinks[f.film_id].image}` : null,
         imageAlt: (ylLinks[f.film_id] || {}).alt ? `Still from ${f.film} (${f.year}): ${ylLinks[f.film_id].alt}` : null });
@@ -633,7 +633,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
           publisher: { '@type': 'Organization', name: '2 Yutes, 2 Lagoon' },
           itemReviewed: { '@type': 'Movie', name: f.film, dateCreated: String(f.year), director: { '@type': 'Person', name: f.director } } });
         document.head.append(ld);
-        ylMeta({ desc: `${R.author}’s review of ${f.film} (${f.year}): “${R.title}${/[.?!]$/.test(R.title) ? "" : "."}” Plus the 2 Yutes, 2 Lagoon film club’s score, cast, crew and trailer.` });
+        ylMeta({ desc: ((lead) => [`${lead} Plus the 2 Yutes, 2 Lagoon film club’s score, cast, crew and trailer.`, `${lead} Plus the film club’s score and trailer.`, lead].find((d) => d.length <= 160) || lead)(`${R.author}’s review of ${f.film} (${f.year}): “${R.title}${/[.?!]$/.test(R.title) ? "" : "."}”`) });
       } else {
         const more = moreFilms('h2');
         el.append(ban, dh, dl, ...people, rel, ...(more ? [more] : []));
