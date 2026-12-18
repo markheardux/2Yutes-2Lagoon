@@ -465,7 +465,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
     .yl-htmore { display: inline-block; margin-top: .6rem; font-size: var(--cds-font-size-body); color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; }
     .yl-htmeta { display: block; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); line-height: 1.5; }
     .yl-more-films { margin-top: 2.5rem; }
-    .yl-more-films h3 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.6rem; margin: 0 0 1rem; }
+    .yl-more-films h2, .yl-more-films h3 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.6rem; margin: 0 0 1rem; }
     .yl-more-films .yl-htlist { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
     .yl-review-fig { margin: 1.6em 0; }
     .yl-review-fig img { display: block; width: 100%; height: auto; border-radius: var(--cds-radius); }
@@ -592,6 +592,24 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         .filter(([, u]) => u).forEach(([t, u]) => { const li = mk('li'); const a = mk('a', null, t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; li.append(a); ul.append(li); });
       rel.append(ul);
 
+    // Films by women: list the others (not this one) on every female-directed film's page.
+      const moreFilms = (level) => {
+        const fem = window.ylFemaleCards || [];
+        if (!fem.some((c) => c.id === f.film_id)) return null;
+        {
+          const sec = mk('section', 'yl-more-films'); sec.setAttribute('aria-labelledby', 'yl-more-h');
+          const h = mk(level, null, 'Other films by female directors'); h.id = 'yl-more-h';
+          const ul = mk('ul', 'yl-htlist');
+          fem.filter((c) => c.id !== f.film_id).forEach((c) => {
+            const li = mk('li', 'yl-htcard'); const a = mk('a'); a.href = `film/${c.slug}/`;
+            const sp = mk('span', 'yl-htimg'); const im = mk('img'); im.src = c.img; im.alt = `${c.alt}`; im.loading = 'lazy'; im.decoding = 'async'; im.style.objectPosition = c.pos; sp.append(im);
+            const tx = mk('div', 'yl-httext'); tx.append(mk(level === 'h2' ? 'h3' : 'h4', 'yl-htname', c.film), ...c.meta.map((m) => mk('span', 'yl-htmeta', m)), mk('span', 'yl-htmore', 'View details →'));
+            a.append(sp, tx); li.append(a); ul.append(li);
+          });
+          const all = mk('p', 'yl-htmeta'); const al = mk('a', 'yl-link', 'See all films by female directors'); al.href = 'female-directors.html'; all.append(al);
+          sec.append(h, ul, all); return sec;
+        }
+      };
       // Club member's review, if there is one, takes the main column; everything else moves to the rail.
       const R = (window.ylReviews || {})[f.film_id];
       if (R) {
@@ -603,20 +621,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         const tm = mk('time', null, R.date); tm.dateTime = R.iso; by.append(tm, ` · ${Math.max(1, Math.ceil(R.words / 200))} min read`);
         const rb = mk('div', 'yl-review-body'); rb.innerHTML = R.html;
         rv.append(kick, rh, by, rb);
-        const fem = window.ylFemaleCards || [];
-        if (fem.some((c) => c.id === f.film_id)) {
-          const sec = mk('section', 'yl-more-films'); sec.setAttribute('aria-labelledby', 'yl-more-h');
-          const h = mk('h3', null, 'Other films by female directors'); h.id = 'yl-more-h';
-          const ul = mk('ul', 'yl-htlist');
-          fem.filter((c) => c.id !== f.film_id).forEach((c) => {
-            const li = mk('li', 'yl-htcard'); const a = mk('a'); a.href = `film/${c.slug}/`;
-            const sp = mk('span', 'yl-htimg'); const im = mk('img'); im.src = c.img; im.alt = `${c.alt}`; im.loading = 'lazy'; im.decoding = 'async'; im.style.objectPosition = c.pos; sp.append(im);
-            const tx = mk('div', 'yl-httext'); tx.append(mk('h4', 'yl-htname', c.film), ...c.meta.map((m) => mk('span', 'yl-htmeta', m)), mk('span', 'yl-htmore', 'View details →'));
-            a.append(sp, tx); li.append(a); ul.append(li);
-          });
-          const all = mk('p', 'yl-htmeta'); const al = mk('a', 'yl-link', 'See all films by female directors'); al.href = 'female-directors.html'; all.append(al);
-          sec.append(h, ul, all); rv.append(sec);
-        }
+        const more = moreFilms('h3'); if (more) rv.append(more);
         const rail = mk('aside', 'yl-rail'); rail.setAttribute('aria-label', 'Cast, crew and links'); rail.append(...people, rel);
         body.append(rv, rail);
         el.append(ban, dh, dl, body);
@@ -630,7 +635,8 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         document.head.append(ld);
         ylMeta({ desc: `${R.author}’s review of ${f.film} (${f.year}): “${R.title}${/[.?!]$/.test(R.title) ? "" : "."}” Plus the 2 Yutes, 2 Lagoon film club’s score, cast, crew and trailer.` });
       } else {
-        el.append(ban, dh, dl, ...people, rel);
+        const more = moreFilms('h2');
+        el.append(ban, dh, dl, ...people, rel, ...(more ? [more] : []));
       }
     });
   </script>
