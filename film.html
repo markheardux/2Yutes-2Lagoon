@@ -631,7 +631,7 @@ window.ylCanadaCards = [{"id": "R1-34", "slug": "atanarjuat-the-fast-runner", "f
         el.append(ban, dh, dl, body);
         const ld = document.createElement('script'); ld.type = 'application/ld+json';
         ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Review', name: R.title,
-          author: { '@type': 'Person', name: R.author }, datePublished: R.iso, reviewBody: rb.textContent,
+          author: { '@type': 'Person', name: R.author }, datePublished: R.iso, reviewBody: [...rb.querySelectorAll('p')].map((p) => p.textContent.trim()).filter(Boolean).join(' '),
           ...(() => { const mine = dash.data('ratings').data.find((r) => r.film_id === f.film_id && r.rater === R.author);
             return mine ? { reviewRating: { '@type': 'Rating', ratingValue: +mine.score, bestRating: 5, worstRating: 0 } } : {}; })(),
           publisher: { '@type': 'Organization', name: '2 Yutes, 2 Lagoon' },
