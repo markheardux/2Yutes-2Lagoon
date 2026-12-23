@@ -388,25 +388,6 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
     <p class="yl-take">How the club scores, what we watch, and the names that keep coming back. Charts update with every film we rate.</p>
   </header>
   <style> .yl a.yl-home-link { color: inherit; text-decoration: none; } .yl a.yl-home-link:hover { text-decoration: underline; text-underline-offset: 2px; } </style>
-  <h2 class="yl-section" id="people">The people</h2>
-  <div class="yl-card">
-    <h3>Critic report cards</h3>
-    <p class="yl-note">“Vs. the room” is how far above or below the group average a person scores the same films, on average. “Top genres” are the TMDB genres each person scores highest, counting only genres they’ve rated at least three films in.</p>
-    <div class="yl-tablebox">
-      <table data-source="critics" data-row-key="rater">
-        <thead><tr>
-          <th data-field="rater"><button type="button">Critic</button></th>
-          <th data-field="ratings" class="num"><button type="button">Films rated</button></th>
-          <th data-field="avg_given" class="num"><button type="button">Avg. given</button></th>
-          <th data-field="vs_room" class="num"><button type="button">Vs. the room</button></th>
-          <th data-field="fives" class="num"><button type="button">5.0s given</button></th>
-          <th data-field="top_genres"><button type="button">Top genres</button></th>
-        </tr></thead>
-        <tbody data-draw="critictable"></tbody>
-      </table>
-    </div>
-  </div>
-
   <h2 class="yl-section" id="eras">Eras</h2>
   <div class="yl-card">
       <h3>Films by decade</h3>
@@ -425,22 +406,6 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
       <h3>What we watch</h3>
       <p class="yl-note">Films per TMDB genre. Most films have two or three genres, so they count in each. Hover a bar for the average score.</p>
       <div class="yl-chart tall dash-skeleton" id="chart-genres" data-draw="genrechart" data-source="genre_stats"></div>
-    </div>
-    <div class="yl-card">
-      <h3>Genre popularity</h3>
-      <p class="yl-note">“Share” is the part of all our films that carry the genre. “Top picker” is whoever brought the most films in it.</p>
-      <div class="yl-tablebox">
-        <table data-source="genre_stats" data-row-key="genre">
-          <thead><tr>
-            <th data-field="genre"><button type="button">Genre</button></th>
-            <th data-field="films" class="num"><button type="button">Films</button></th>
-            <th data-field="share" class="num"><button type="button">Share</button></th>
-            <th data-field="avg_score" class="num"><button type="button">Avg.</button></th>
-            <th data-field="top_picker"><button type="button">Top picker</button></th>
-          </tr></thead>
-          <tbody data-draw="genretable"></tbody>
-        </table>
-      </div>
     </div>
   </div>
 
@@ -495,6 +460,25 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
     <p class="yl-note">Composers credited on two or more of our films, from each film's TMDB crew list (Original Music Composer, or the Music credit where there isn't one). Films scored with only existing songs are left out.</p>
     <div class="yl-tablebox">
       <table data-source="composers_repeat" data-row-key="composer"><thead><tr><th data-field="composer"><button type="button">Composer</button></th><th data-field="films" class="num"><button type="button">Films</button></th><th data-field="avg_score" class="num"><button type="button">Avg.</button></th><th data-field="titles"><button type="button">Titles</button></th></tr></thead><tbody data-draw="composertable"></tbody></table>
+    </div>
+  </div>
+
+  <h2 class="yl-section" id="people">The people</h2>
+  <div class="yl-card">
+    <h3>Critic report cards</h3>
+    <p class="yl-note">“Vs. the room” is how far above or below the group average a person scores the same films, on average. “Top genres” are the TMDB genres each person scores highest, counting only genres they’ve rated at least three films in.</p>
+    <div class="yl-tablebox">
+      <table data-source="critics" data-row-key="rater">
+        <thead><tr>
+          <th data-field="rater"><button type="button">Critic</button></th>
+          <th data-field="ratings" class="num"><button type="button">Films rated</button></th>
+          <th data-field="avg_given" class="num"><button type="button">Avg. given</button></th>
+          <th data-field="vs_room" class="num"><button type="button">Vs. the room</button></th>
+          <th data-field="fives" class="num"><button type="button">5.0s given</button></th>
+          <th data-field="top_genres"><button type="button">Top genres</button></th>
+        </tr></thead>
+        <tbody data-draw="critictable"></tbody>
+      </table>
     </div>
   </div>
 </main>
@@ -557,7 +541,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
       const W = Math.max(260, el.clientWidth), rowH = 26;
       const H = rows.length * rowH + 24;
       const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-      const lw = Math.min(W * 0.45, yl.textWidth(svg, rows.map((r) => r.label)) + 8);
+      const lw = Math.min(W * 0.45, yl.textWidth(svg, rows.map((r) => r.label)) + 16);
       const nw = yl.textWidth(svg, rows.map((r) => r.note)) + 10;
       const x = d3.scaleLinear([0, opt.max ?? 5], [lw, W - nw]);
       svg.append('g').attr('transform', `translate(0,${H - 20})`)
@@ -888,10 +872,6 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
   dash.draw('critictable', (tb) => {
     const d = dash.data('critics'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
     fill(tb, sorted(d.data, 'critictable'), [['rater', null, 'film', (r) => `films.html?critic=${encodeURIComponent(r.rater)}`], ['ratings', null, 'num'], ['avg_given', yl.f2, 'num'], ['vs_room', signed, 'num'], ['fives', null, 'num'], ['top_genres']], 'rater');
-  });
-  dash.draw('genretable', (tb) => {
-    const d = dash.data('genre_stats'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
-    fill(tb, sorted(d.data, 'genretable'), [['genre', null, 'film', (r) => `films.html?genre=${encodeURIComponent(r.genre)}`], ['films', null, 'num'], ['share', d3.format('.0%'), 'num'], ['avg_score', yl.f2, 'num'], ['top_picker']], 'genre');
   });
   dash.draw('composertable', (tb) => {
     const d = dash.data('composers_repeat'); if (d.status !== 'ok') { tb.replaceChildren(); return; }
