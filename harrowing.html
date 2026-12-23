@@ -145,18 +145,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
     .yl-drawer a small { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: 400; margin-top: .1rem; }
     body.yl-nav-open { overflow: hidden; }
     .yl-drawer { overflow-y: auto; }
-    .yl-drawer ul.yl-subnav { gap: 0; margin: .15rem 0 .4rem; padding-left: .8rem; border-left: 1px solid var(--color-border-line); }
-    .yl-drawer ul.yl-subnav a { font-size: var(--cds-font-size-body); padding: .4rem .8rem; margin: 0; color: var(--color-fg-muted); }
-    .yl-drawer ul.yl-subnav a:hover { color: var(--color-fg); }
-    .yl-drawer ul.yl-subnav a[aria-current="page"] { color: var(--color-fg); }
-    .yl-subnav-toggle { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: calc(100% + 1.6rem); margin: .1rem -.8rem 0; padding: .5rem .8rem;
       border-radius: var(--cds-radius); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
-    .yl-subnav-toggle:hover { background: var(--color-panel); color: var(--color-fg); }
-    .yl-subnav-toggle:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
-    .yl-subnav-toggle svg { width: .85rem; height: .85rem; transition: transform 200ms ease; }
-    .yl-subnav-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-    .yl-drawer ul.yl-subnav[hidden] { display: none; }
-    .yl-subnav-label { margin: .5rem 0 .1rem .8rem; font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .06em; color: var(--color-fg-muted); }
   </style>
 
   <nav class="yl-topbar" aria-label="Site">
@@ -172,29 +161,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
     </div>
     <ul>
       <li><a href="/" data-page="home">Home<small>Our top films and latest reviews</small></a></li>
-      <li><a href="/films.html" data-page="films">All Films<small>Every film we’ve watched, ranked</small></a>
-        <button type="button" class="yl-subnav-toggle" aria-expanded="false" aria-controls="yl-genre-list">By genre<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-        <ul class="yl-subnav" id="yl-genre-list" hidden="">
-          <li><a href="/films.html?genre=Action" data-genre="Action">Action</a></li>
-          <li><a href="/films.html?genre=Adventure" data-genre="Adventure">Adventure</a></li>
-          <li><a href="/films.html?genre=Animation" data-genre="Animation">Animation</a></li>
-          <li><a href="/films.html?genre=Comedy" data-genre="Comedy">Comedy</a></li>
-          <li><a href="/films.html?genre=Crime" data-genre="Crime">Crime</a></li>
-          <li><a href="/films.html?genre=Documentary" data-genre="Documentary">Documentary</a></li>
-          <li><a href="/films.html?genre=Drama" data-genre="Drama">Drama</a></li>
-          <li><a href="/films.html?genre=Family" data-genre="Family">Family</a></li>
-          <li><a href="/films.html?genre=Fantasy" data-genre="Fantasy">Fantasy</a></li>
-          <li><a href="/films.html?genre=History" data-genre="History">History</a></li>
-          <li><a href="/films.html?genre=Horror" data-genre="Horror">Horror</a></li>
-          <li><a href="/films.html?genre=Music" data-genre="Music">Music</a></li>
-          <li><a href="/films.html?genre=Mystery" data-genre="Mystery">Mystery</a></li>
-          <li><a href="/films.html?genre=Romance" data-genre="Romance">Romance</a></li>
-          <li><a href="/films.html?genre=Science%20Fiction" data-genre="Science Fiction">Science Fiction</a></li>
-          <li><a href="/films.html?genre=Thriller" data-genre="Thriller">Thriller</a></li>
-          <li><a href="/films.html?genre=War" data-genre="War">War</a></li>
-          <li><a href="/films.html?genre=Western" data-genre="Western">Western</a></li>
-        </ul>
-      </li>
+      <li><a href="/films.html" data-page="films">All Films<small>Every film we’ve watched, ranked</small></a></li>
       <li><a href="/canadiana.html" data-page="canadiana">Canadiana<small>Films by Canuck directors</small></a></li>
       <li><a href="/female-directors.html" data-page="female">By Female Directors<small>Films directed by women</small></a></li>
       <li><a href="/harrowing.html" data-page="harrowing">Harrowing Tuesdays<small>Distressing films with Uncle BoBo</small></a></li>
@@ -210,14 +177,10 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
       const scrim = document.querySelector('.yl-scrim'), close = drawer.querySelector('.yl-drawer-close');
       const genre = page === 'films' ? new URLSearchParams(location.search).get('genre') : null;
       window.ylNavMark = (g) => drawer.querySelectorAll('a').forEach((a) => {
-        const on = a.dataset.genre != null ? (page === 'films' && a.dataset.genre === g) : (a.dataset.page === page && !(page === 'films' && g));
+        const on = a.dataset.genre != null ? (page === 'films' && a.dataset.genre === g) : a.dataset.page === page;
         if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       });
       ylNavMark(genre);
-      const tog = drawer.querySelector('.yl-subnav-toggle'), gl = document.getElementById('yl-genre-list');
-      const openGenres = (on) => { tog.setAttribute('aria-expanded', String(on)); gl.hidden = !on; };
-      tog.addEventListener('click', () => openGenres(tog.getAttribute('aria-expanded') !== 'true'));
-      if (genre) openGenres(true);
       const set = (open) => {
         document.body.classList.toggle('yl-nav-open', open);
         burger.setAttribute('aria-expanded', String(open));
