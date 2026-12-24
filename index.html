@@ -590,13 +590,31 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
     .yl-feature-btn { display: inline-flex; gap: .4rem; padding: .6rem 1.1rem; border-radius: 999px; background: #fff; color: #111; text-decoration: none; font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
     .yl-feature-btn:hover { background: #e9e9e9; }
     .yl-feature-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-    .yl-feature-img { display: block; min-height: 18rem; background: #1b1b1b; }
-    .yl-feature-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yl-feature-img { display: block; position: relative; min-height: 20rem; background: #1b1b1b; }
+    .yl-feature-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     @media (max-width: 48rem) { .yl-feature { grid-template-columns: minmax(0, 1fr); } .yl-feature-img { order: -1; min-height: 0; aspect-ratio: 16 / 9; } }
   </style>
   <style>
     .yl-feature.yl-feature-flip .yl-feature-img { order: -1; }
   </style>
+  <section class="yl-feature yl-feature-flip" aria-labelledby="yl-cd-feature-h">
+    <div class="yl-feature-text">
+      <h2 id="yl-cd-feature-h">Canadiana</h2>
+      <p>Movies from our northern filmmakers that we’ve done thus far.</p>
+      <a class="yl-feature-btn" href="canadiana.html">Visit Canadiana <span aria-hidden="true">→</span></a>
+    </div>
+    <a class="yl-feature-img" href="canadiana.html" tabindex="-1" aria-hidden="true"><img src="images/canadiana-card.jpg" alt="A downtown street jammed with taxis, trucks and pedestrians, in faded 1970s colour." loading="lazy" decoding="async" style="object-position:50% 50%"></a>
+  </section>
+
+  <section class="yl-feature" aria-labelledby="yl-jp-feature-h">
+    <div class="yl-feature-text">
+      <h2 id="yl-jp-feature-h">Japanese films</h2>
+      <p>Anime, ballroom dancing, gangsters, samurai, and sex with food. It’s a rich tapestry.</p>
+      <a class="yl-feature-btn" href="japanese-films.html">Visit Japanese films <span aria-hidden="true">→</span></a>
+    </div>
+    <a class="yl-feature-img" href="japanese-films.html" tabindex="-1" aria-hidden="true"><img src="images/japanese-films-card.jpg" alt="Five men in hats and work clothes sit side by side at a noodle-shop counter, most of them smiling at the camera." loading="lazy" decoding="async" style="object-position:35% 40%"></a>
+  </section>
+
   <section class="yl-feature yl-feature-flip" aria-labelledby="yl-fd-feature-h">
     <div class="yl-feature-text">
       <h2 id="yl-fd-feature-h">Ladies First</h2>
