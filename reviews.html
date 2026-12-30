@@ -372,6 +372,10 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
     .yl-revby { font-size: var(--cds-font-size-body); color: var(--color-fg-muted); margin: 0 0 1rem; }
     .yl-revfirst { font-family: var(--font-anthropic-serif); font-size: 1.1rem; line-height: 1.6; margin: 0 0 1.1rem; color: var(--color-fg); }
     .yl-revmore { align-self: flex-start; display: inline-flex; gap: .4rem; padding: .5rem .95rem; border-radius: 999px; background: var(--color-fg); color: var(--color-bg); text-decoration: none; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+    .yl-revactions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+    .yl-revcount { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 3px; }
+    .yl-revcount:hover { color: var(--color-fg); text-decoration-color: currentColor; }
+    .yl-revcount:has(hyvor-talk-comment-count:empty) { display: none; }
     .yl-revmore:hover { opacity: .85; }
     .yl-sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
     .yl-seclink { font-size: var(--cds-font-size-body); color: var(--color-fg-muted); text-underline-offset: 2px; white-space: nowrap; }
@@ -387,7 +391,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/daughters-of-the-dust/#review">Legacy and memory</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-12-29">December 29, 2026</time></p>
         <p class="yl-revfirst">Watching Julie Dash’s Daughters of the Dust is like flipping through old family photo albums. Looking at ours, my Irish mom would rattle off the names of old men smoking pipes and wearing tweed caps; women laying out picnic blankets and bouncing babies. This family photo album of a film includes three (nearly four) generations of a Gullah family from a small island off the coast of South Carolina.</p>
-        <a class="yl-revmore" href="film/daughters-of-the-dust/#review" aria-label="Read Mark’s review of Daughters of the Dust">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/daughters-of-the-dust/#review" aria-label="Read Mark’s review of Daughters of the Dust">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/daughters-of-the-dust/#comments"><hyvor-talk-comment-count page-id="daughters-of-the-dust"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -397,7 +401,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/the-others/#review">Sometimes, the old ways are best</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-12-27">December 27, 2026</time></p>
         <p class="yl-revfirst">There’s a recurring line in Sam Mendes’ Skyfall (2012) about the old ways, and to be specific, how they’re sometimes best. For mysterious reasons, Albert Finney’s delivery of the line, as Kincade, pops into my head from time to time. I’ll say it in Kincade’s voice to my family when making <em>duck à l’orange</em>. I just said it again as I thought about what to write about Alejandro Amenábar’s The Others.</p>
-        <a class="yl-revmore" href="film/the-others/#review" aria-label="Read Mark’s review of The Others">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/the-others/#review" aria-label="Read Mark’s review of The Others">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/the-others/#comments"><hyvor-talk-comment-count page-id="the-others"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -407,7 +411,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/midsommar/#review">Hell hath no fury…</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-12-26">December 26, 2026</time></p>
         <p class="yl-revfirst">Ari Aster’s debut Hereditary scared the bejesus out of me. His follow-up Midsommar is a psychological gauntlet set under a bright Scandinavian summer solstice sun, and while it has its frights to be sure, it’s also a satisfying tale of well-deserved comeuppance. All under a heavy cloak of pagan dread.</p>
-        <a class="yl-revmore" href="film/midsommar/#review" aria-label="Read Mark’s review of Midsommar">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/midsommar/#review" aria-label="Read Mark’s review of Midsommar">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/midsommar/#comments"><hyvor-talk-comment-count page-id="midsommar"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -417,7 +421,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/the-hidden/#review">Fast cars, heavy metal and an alien endoparasite</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-12-22">December 22, 2026</time></p>
         <p class="yl-revfirst">Was surprised to hear last week that Robert Pattinson and The Batmens director Matt Reeves were teaming up to remake The Hidden. Jack Sholder’s 1987 movie has lived in my head like a dream since my brother brought home the VHS rental. I vaguely remembered Kyle MacLachlan.</p>
-        <a class="yl-revmore" href="film/the-hidden/#review" aria-label="Read Mark’s review of The Hidden">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/the-hidden/#review" aria-label="Read Mark’s review of The Hidden">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/the-hidden/#comments"><hyvor-talk-comment-count page-id="the-hidden"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -427,7 +431,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/all-about-my-mother/#review">Actors and mothers and mothers who are actors</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-12-10">December 10, 2026</time></p>
         <p class="yl-revfirst">I first watched All About My Mother in the early aughts. Bright and grandiose, with a new-to-me, single-named director, trans themes I was woefully unaware of, and loving homages to movies and plays–it was like nothing I’d ever seen. This was Almodovar’s creative breakthrough.</p>
-        <a class="yl-revmore" href="film/all-about-my-mother/#review" aria-label="Read Mark’s review of All About My Mother">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/all-about-my-mother/#review" aria-label="Read Mark’s review of All About My Mother">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/all-about-my-mother/#comments"><hyvor-talk-comment-count page-id="all-about-my-mother"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -437,7 +441,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/nomadland/#review">The inherent strength of the dispossessed</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-12-08">December 8, 2026</time></p>
         <p class="yl-revfirst">Nomadland is driven by a collaboration between two women: director Chloe Zhao and actor Frances McDormand, in her greatest performance in a career full of great performances. It’s the story of the widow Fern, who due to economic circumstance, is driven to a life of casual work, living out of a white Ford Econoline van that she christens Vanguard. To understand the movie, understanding their process is helpful.</p>
-        <a class="yl-revmore" href="film/nomadland/#review" aria-label="Read Mark’s review of Nomadland">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/nomadland/#review" aria-label="Read Mark’s review of Nomadland">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/nomadland/#comments"><hyvor-talk-comment-count page-id="nomadland"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -447,7 +451,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/true-grit/#review">A drunk, a harpy in trousers, and a nincompoop</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-12-07">December 7, 2026</time></p>
         <p class="yl-revfirst">I have neither read Charles Portis’ novel, nor seen the 1969 John Wayne-helmed film–aside for catching bits of it on television growing up. At a glance, the source material doesn’t seem like prime Coens material. While it wouldn’t be their first crack at genre material, it was surprising they’d make a traditional Western–especially choosing an existing film with its own devotees.</p>
-        <a class="yl-revmore" href="film/true-grit/#review" aria-label="Read Mark’s review of True Grit">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/true-grit/#review" aria-label="Read Mark’s review of True Grit">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/true-grit/#comments"><hyvor-talk-comment-count page-id="true-grit"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -457,7 +461,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/under-the-skin/#review">Scarlett Johansson feasts upon a Glaswegian smorgasbord</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-12-01">December 1, 2026</time></p>
         <p class="yl-revfirst">Jonathan Glazer’s Under the Skin is weird as fuck. Scarlett Johansson plays an unnamed alien who preys on horny Scottish men in Glasgow, picking them up in the natural predator’s vehicle of choice–a white unmarked van. Calling them horny is perhaps unjust … the starlet Johansson is well cast here as someone whose preternatural beauty would seem rather alien on these working class streets.</p>
-        <a class="yl-revmore" href="film/under-the-skin/#review" aria-label="Read Mark’s review of Under the Skin">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/under-the-skin/#review" aria-label="Read Mark’s review of Under the Skin">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/under-the-skin/#comments"><hyvor-talk-comment-count page-id="under-the-skin"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -467,7 +471,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/sexy-beast/#review">So this is a Spanish villa, is it?</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-11-29">November 29, 2026</time></p>
         <p class="yl-revfirst">The kickoff to Sexy Beast may be the greatest opening scene by a first-time director ever put to film. Jonathan Glazer shows Gary “Gal” Dove, played by Ray Winstone, soaking up the Spanish sun in a yellow banana hammock as Peaches by The Stranglers plays. “You could fry an egg on my stomach,” he says in voiceover, as he waxes poetic about the joys of his retirement from a life of crime, and a young man cleans the pool in the background.</p>
-        <a class="yl-revmore" href="film/sexy-beast/#review" aria-label="Read Mark’s review of Sexy Beast">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/sexy-beast/#review" aria-label="Read Mark’s review of Sexy Beast">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/sexy-beast/#comments"><hyvor-talk-comment-count page-id="sexy-beast"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -477,7 +481,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/winters-bone/#review">Ozark odyssey</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-11-25">November 25, 2026</time></p>
         <p class="yl-revfirst">Having recently watched Christopher Nolan’s The Odyssey, and then rewatched Winter’s Bone for the sixth or seventh time, some similarities came to mind. Debra Granik’s tale of 17-year-old Ree, played by Jennifer Lawrence in her breakout role, is of course less epic in nature.</p>
-        <a class="yl-revmore" href="film/winters-bone/#review" aria-label="Read Mark’s review of Winter&#x27;s Bone">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/winters-bone/#review" aria-label="Read Mark’s review of Winter&#x27;s Bone">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/winters-bone/#comments"><hyvor-talk-comment-count page-id="winters-bone"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -487,7 +491,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/the-vanishing/#review">Fear of the known</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-11-25">November 25, 2026</time></p>
         <p class="yl-revfirst">The Vanishing is about as haunting a film as I’ve seen. It joins a short list that includes Edmonton-shot Skinamarink, Sinister, The Shining and The Exorcist. One of those films is not like the others.</p>
-        <a class="yl-revmore" href="film/the-vanishing/#review" aria-label="Read Mark’s review of The Vanishing">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/the-vanishing/#review" aria-label="Read Mark’s review of The Vanishing">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/the-vanishing/#comments"><hyvor-talk-comment-count page-id="the-vanishing"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -497,7 +501,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/a-man-escaped/#review">Robert Bresson and the Man Escaped redemption</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-11-24">November 24, 2026</time></p>
         <p class="yl-revfirst">I’d never heard of either Robert Bresson or A Man Escaped, but it kept getting picked in Criterion Closet videos by people I respect. What I found upon watching it was a sort of mirror image of The Shawshank Redemption.</p>
-        <a class="yl-revmore" href="film/a-man-escaped/#review" aria-label="Read Mark’s review of A Man Escaped">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/a-man-escaped/#review" aria-label="Read Mark’s review of A Man Escaped">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/a-man-escaped/#comments"><hyvor-talk-comment-count page-id="a-man-escaped"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -507,7 +511,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/la-strada/#review">Pebbles and boulders with purposes</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-11-23">November 23, 2026</time></p>
         <p class="yl-revfirst">It’s wild that La strada followed Raging Bull in the schedule. Anthony Quinn’s strongman Zampanó is Jake La Motta at the circus, taking out his insecurities on Gelsomina, a wide-eyed peasant girl he purchases from a poor widow for 10,000 lire.</p>
-        <a class="yl-revmore" href="film/la-strada/#review" aria-label="Read Mark’s review of La strada">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/la-strada/#review" aria-label="Read Mark’s review of La strada">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/la-strada/#comments"><hyvor-talk-comment-count page-id="la-strada"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
     <article class="yl-revcard">
@@ -517,7 +521,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
         <h2><a href="film/raging-bull/#review">Black and white, so that it wasn’t red all over</a></h2>
         <p class="yl-revby">By Mark · <time datetime="2026-11-23">November 23, 2026</time></p>
         <p class="yl-revfirst">Raging Bull’s opening is gorgeous. Robert De Niro, as fighter Jake La Motta, shadowboxes in a ring, robed in black and white. As well as an actual robe.</p>
-        <a class="yl-revmore" href="film/raging-bull/#review" aria-label="Read Mark’s review of Raging Bull">Read review <span aria-hidden="true">→</span></a>
+        <div class="yl-revactions"><a class="yl-revmore" href="film/raging-bull/#review" aria-label="Read Mark’s review of Raging Bull">Read review <span aria-hidden="true">→</span></a><a class="yl-revcount" href="film/raging-bull/#comments"><hyvor-talk-comment-count page-id="raging-bull"></hyvor-talk-comment-count></a></div>
       </div>
     </article>
   </div>
@@ -949,5 +953,7 @@ body{margin:0;padding:24px 16px 48px;background:var(--color-bg);color:var(--colo
 </script>
 
 <script>__ylDrawAll();</script>
+<script src="https://talk.hyvor.com/embed/comment-counts.js" type="module"></script>
+<script type="module">hyvorTalkCommentCounts.load({ 'website-id': 17031, mode: 'number' }, (n) => +n === 0 ? 'Leave a comment' : +n === 1 ? '1 comment' : `${n} comments`);</script>
 </body>
 </html>

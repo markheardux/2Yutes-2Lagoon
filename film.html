@@ -432,6 +432,11 @@ window.ylJapanCards = [{"id": "R3-10", "slug": "high-and-low", "film": "High and
     .yl-htmore { display: inline-block; margin-top: .6rem; font-size: var(--cds-font-size-body); color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; }
     .yl-htmeta { display: block; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); line-height: 1.5; }
     .yl-more-films { margin-top: 2.5rem; }
+    .yl-review-by .yl-revcount { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 3px; }
+    .yl-review-by .yl-revcount:hover { text-decoration-color: currentColor; }
+    .yl-revcountwrap:has(hyvor-talk-comment-count:empty) { display: none; }
+    .yl-comments { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border-line); }
+    .yl-comments h2, .yl-comments h3 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.6rem; margin: 0 0 1rem; }
     .yl-more-films h2, .yl-more-films h3 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 1.6rem; margin: 0 0 1rem; }
     .yl-more-films .yl-htlist { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
     .yl-review p a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
@@ -585,6 +590,28 @@ window.ylJapanCards = [{"id": "R3-10", "slug": "high-and-low", "film": "High and
         const all = mk('p', 'yl-htmeta'); const al = mk('a', 'yl-link', linkText); al.href = href; all.append(al);
         sec.append(h, ul, all); return sec;
       });
+      // Structured data for search engines: the film, with the club's score as its rating (rated films only).
+      {
+        const ld = document.createElement('script'); ld.type = 'application/ld+json';
+        const ratings = dash.data('ratings').data.filter((r) => r.film_id === f.film_id && r.score !== '');
+        ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Movie', name: f.film, dateCreated: String(f.year),
+          url: `https://www.2yutes2lagoon.com/film/${ylSlugs[f.film_id]}/`,
+          ...(L.image ? { image: `https://www.2yutes2lagoon.com/${L.image}` } : {}),
+          director: { '@type': 'Person', name: f.director },
+          ...(cast.length ? { actor: cast.slice(0, 8).map((r) => ({ '@type': 'Person', name: r.actor })) } : {}),
+          ...(rated && ratings.length ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: +(+f.score).toFixed(2), bestRating: 5, worstRating: 0, ratingCount: ratings.length } } : {}) });
+        document.head.append(ld);
+      }
+      // Comments and reactions (Hyvor Talk): one thread per film, keyed by its slug, loaded only when scrolled into view.
+      const comments = (level) => {
+        const sec = mk('section', 'yl-comments'); sec.id = 'comments'; sec.setAttribute('aria-labelledby', 'yl-comments-h');
+        const h = mk(level, null, 'Comments'); h.id = 'yl-comments-h';
+        const c = document.createElement('hyvor-talk-comments');
+        c.setAttribute('website-id', '17031'); c.setAttribute('page-id', (window.ylSlugs || {})[f.film_id] || f.film_id);
+        c.setAttribute('loading', 'lazy'); c.setAttribute('colors', 'os');
+        const js = document.createElement('script'); js.src = 'https://talk.hyvor.com/embed/embed.js'; js.type = 'module'; js.async = true;
+        sec.append(h, c, js); return sec;
+      };
       // Club member's review, if there is one, takes the main column; everything else moves to the rail.
       const R = (window.ylReviews || {})[f.film_id];
       if (R) {
@@ -594,9 +621,14 @@ window.ylJapanCards = [{"id": "R3-10", "slug": "high-and-low", "film": "High and
         const rh = mk('h2', null, R.title); rh.id = 'yl-review-h';
         const by = mk('p', 'yl-review-by'); by.append('By ', mk('strong', null, R.author), ' · ');
         const tm = mk('time', null, R.date); tm.dateTime = R.iso; by.append(tm, ` · ${Math.max(1, Math.ceil(R.words / 200))} min read`);
+        const cc = mk('a', 'yl-revcount'); cc.href = '#comments'; const cce = document.createElement('hyvor-talk-comment-count'); cce.setAttribute('page-id', (window.ylSlugs || {})[f.film_id] || f.film_id); cc.append(cce);
+        const ccw = mk('span', 'yl-revcountwrap'); ccw.append(' · ', cc); by.append(ccw);
+        const ccs = document.createElement('script'); ccs.src = 'https://talk.hyvor.com/embed/comment-counts.js'; ccs.type = 'module';
+        const ccl = document.createElement('script'); ccl.type = 'module'; ccl.textContent = "hyvorTalkCommentCounts.load({ 'website-id': 17031, mode: 'number' }, (n) => +n === 0 ? 'Leave a comment' : +n === 1 ? '1 comment' : `${n} comments`);";
+        rv.append(ccs, ccl);
         const rb = mk('div', 'yl-review-body'); rb.innerHTML = R.html;
         rv.append(kick, rh, by, rb);
-        rv.append(...moreFilms('h3'));
+        rv.append(comments('h3'), ...moreFilms('h3'));
         const rail = mk('aside', 'yl-rail'); rail.setAttribute('aria-label', 'Cast, crew and links'); rail.append(...people, rel);
         body.append(rv, rail);
         el.append(ban, dh, dl, body);
@@ -610,7 +642,7 @@ window.ylJapanCards = [{"id": "R3-10", "slug": "high-and-low", "film": "High and
         document.head.append(ld);
         ylMeta({ desc: ((lead) => [`${lead} Plus the 2 Yutes, 2 Lagoon film club’s score, cast, crew and trailer.`, `${lead} Plus the film club’s score and trailer.`, lead].find((d) => d.length <= 160) || lead)(`${R.author}’s review of ${f.film} (${f.year}): “${R.title}${/[.?!…]$/.test(R.title) ? "" : "."}”`) });
       } else {
-        el.append(ban, dh, dl, ...people, rel, ...moreFilms('h2'));
+        el.append(ban, dh, dl, ...people, rel, comments('h2'), ...moreFilms('h2'));
       }
     });
   </script>
